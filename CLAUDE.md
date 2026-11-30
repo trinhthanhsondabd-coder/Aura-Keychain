@@ -21,7 +21,7 @@ Cấu trúc tệp: xem `README.md`.
 - Không thêm lại dòng "Website thực hành – không bán hàng thật" (yêu cầu này trong tài liệu Drive "Chỉnh sửa" là sơ suất).
 - Không hiển thị tồn kho cho tới khi có số thật.
 - Phí giao 25.000đ toàn quốc, miễn phí từ 199.000đ: ghi ở `chinh-sach.html` và Hero Banner.
-- Đầu trang và chân trang lặp ở mọi tệp HTML (4 trang chính, `blog.html` và 5 tệp `blog-*.html`).
+- Đầu trang và chân trang lặp ở mọi tệp HTML (4 trang chính, `blog.html` và các tệp `blog-*.html`).
 - Bài blog là HTML tĩnh, ghi sẵn giá, phí giao và ưu đãi: đổi giá hay chính sách thì sửa cả trong bài.
 
 ## Đo lường và tìm kiếm
