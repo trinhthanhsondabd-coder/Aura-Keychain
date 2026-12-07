@@ -1,17 +1,18 @@
 /* Danh sách sản phẩm của Aura KeyChain. Muốn đổi giá, thêm món hay thêm ảnh: sửa tệp này.
    - gia: giá bán (đồng), ví dụ 28000 hiển thị thành 28.000đ.
    - soLuong: chỉ dùng cho combo (ví dụ 4 nghĩa là "100.000đ / 4 cái").
+   - ton: số còn trong kho theo Shopee (chỉ điền khi có số thật; bỏ trống thì ẩn).
    - anh: tên ảnh trong thư mục anh/ (mỗi ảnh có hai cỡ: -480.webp và -960.webp).
      cao: chiều cao của ảnh cỡ 960, để trang không bị nhảy khi ảnh tải. */
 const GROUPS = [
   {
     id: "ca-chua-meo", ten: "Cà Chua mèo",
     sanPham: [
-      { ten: "Combo Cà Chua mèo", gia: 100000, soLuong: 4, anh: [{ f: "ca-chua-combo-1", cao: 1200 }] },
-      { ten: "Cà chua mèo tam thể", gia: 28000, anh: [{ f: "ca-chua-tam-the-1", cao: 1200 }] },
-      { ten: "Cà chua mèo vàng", gia: 28000, anh: [{ f: "ca-chua-vang-1", cao: 1200 }] },
-      { ten: "Cà chua mèo đen", gia: 28000, anh: [{ f: "ca-chua-den-1", cao: 1196 }] },
-      { ten: "Cà chua mèo cam", gia: 28000, anh: [{ f: "ca-chua-cam-1", cao: 1196 }] }
+      { ten: "Combo Cà Chua mèo", gia: 100000, soLuong: 4, ton: 15, anh: [{ f: "ca-chua-combo-1", cao: 1200 }] },
+      { ten: "Cà chua mèo tam thể", gia: 28000, ton: 20, anh: [{ f: "ca-chua-tam-the-1", cao: 1200 }] },
+      { ten: "Cà chua mèo vàng", gia: 28000, ton: 20, anh: [{ f: "ca-chua-vang-1", cao: 1200 }] },
+      { ten: "Cà chua mèo đen", gia: 28000, ton: 20, anh: [{ f: "ca-chua-den-1", cao: 1196 }] },
+      { ten: "Cà chua mèo cam", gia: 28000, ton: 20, anh: [{ f: "ca-chua-cam-1", cao: 1196 }] }
     ]
   },
   {

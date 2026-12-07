@@ -37,7 +37,10 @@
     <p class="badge">ƯU ĐÃI COMBO XINH</p>
     <h1 id="hero-title">Mua càng nhiều giảm càng sâu, ưu đãi đến 20%</h1>
     <p class="lead">Săn combo móc khóa giá vốn đã hời, nay ưu đãi giảm thêm đến 20% khi mua sản phẩm combo. Freeship toàn quốc cho đơn từ 199.000đ.</p>
-    <a class="cta" href="#noi-dung">Chọn mẫu</a>
+    <div class="cta-row">
+      <a class="cta" href="#noi-dung">Chọn mẫu</a>
+      <a class="cta alt" data-shopee hidden>Mua trên Shopee</a>
+    </div>
   </div>
   <img src="anh/hero-khau.svg" alt="Hai bàn tay đang khâu một móc khóa vải nỉ hình cà chua mèo" width="600" height="520" fetchpriority="high">
 </section>
@@ -82,6 +85,7 @@
         <li>Hotline / Zalo: <a href="tel:0399030659">0399030659</a></li>
         <li>Email: <a href="mailto:AuraKeychain.vn@gmail.com">AuraKeychain.vn@gmail.com</a></li>
         <li>Facebook: <a href="https://www.facebook.com/aurakeychain.25" rel="noopener">aurakeychain.25</a></li>
+        <li data-shopee-box hidden>Shopee: <a data-shopee>gian hàng Aura KeyChain</a></li>
         <li>Giờ làm việc: 08:30 – 21:00 (Thứ 2 – Chủ Nhật)</li>
       </ul>
     </div>
@@ -97,12 +101,15 @@
     <div class="vtext">
       <h2 id="vTitle"></h2>
       <p><b id="vPrice"></b> <span id="vCount"></span></p>
+      <p class="stock" id="vStock" hidden></p>
+      <a class="buy" id="vBuy" hidden>Mua trên Shopee</a>
     </div>
     <button type="button" class="nav" id="vNext" aria-label="Ảnh sau">›</button>
   </div>
 </dialog>
 
 <script src="products.js"></script>
+<script src="shopee.js"></script>
 <script src="script.js"></script>
 <script src="analytics.js"></script>
 </body>

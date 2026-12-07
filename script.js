@@ -16,6 +16,11 @@
     return p.soLuong ? money + " / " + p.soLuong + " cái" : money;
   }
 
+  function stockText(p) {
+    if (!Number.isInteger(p.ton) || p.ton < 0) return "";
+    return p.ton === 0 ? "Tạm hết hàng" : "Còn " + p.ton + " sản phẩm";
+  }
+
   const src = (f, w) => "anh/" + f + "-" + w + ".webp";
 
   /* ---------- Danh sách theo nhóm ---------- */
@@ -36,10 +41,15 @@
     if (p.ten.startsWith("Combo")) photo.append(el("span", { className: "combo", textContent: "Combo" }));
     photo.addEventListener("click", () => openViewer(p));
 
-    return el("li", { className: "card" },
+    const item = el("li", { className: "card" },
       photo,
       el("h3", { textContent: p.ten }),
       el("p", { className: "price", textContent: price(p) }));
+    const stock = stockText(p);
+    if (stock) item.append(el("p", { className: "stock", textContent: stock }));
+    const buy = el("a", { className: "buy", textContent: "Mua trên Shopee" });
+    if (ganShopee(buy, p.ten)) item.append(buy);   // chưa có đường dẫn thì không hiện nút
+    return item;
   }
 
   GROUPS.forEach((g) => {
@@ -74,6 +84,10 @@
     $("#vTitle").textContent = current.ten;
     $("#vPrice").textContent = price(current);
     $("#vCount").textContent = many ? "· ảnh " + (pos + 1) + "/" + current.anh.length : "";
+    const stock = stockText(current);
+    $("#vStock").textContent = stock;
+    $("#vStock").hidden = !stock;
+    $("#vBuy").hidden = !ganShopee($("#vBuy"), current.ten);
     $("#vPrev").hidden = $("#vNext").hidden = !many;
   }
 

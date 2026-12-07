@@ -17,8 +17,9 @@ Cà Chua mèo · Pudding mèo · Ngôi sao mèo · Peanuts · Cỏ may mắn & �
 | `chinh-sach.html` | Chính sách giao hàng và đổi trả (theo tài liệu "Chính sách và thông tin liên hệ" trên Drive) |
 | `lien-he.html` | Thông tin liên hệ. Số điện thoại và email còn nằm ở chân trang của mọi tệp HTML và trong `chinh-sach.html` (đường dẫn Zalo): đổi thì sửa đủ. Đường dẫn Facebook cũng nằm ở chân trang, `lien-he.html` và `chinh-sach.html` |
 | `blog.html`, `blog-*.html` | Trang danh sách và từng bài viết (theo tài liệu "Blog" trên Drive). Giá và chính sách ghi thẳng trong bài |
-| `products.js` | **Danh sách sản phẩm**: tên, giá, ảnh. Sửa tệp này khi đổi giá hay thêm mẫu |
+| `products.js` | **Danh sách sản phẩm**: tên, giá, tồn kho (nếu có), ảnh. Sửa tệp này khi đổi giá hay thêm mẫu |
 | `script.js` | Dựng danh sách theo nhóm và hộp xem ảnh lớn |
+| `shopee.js` | **Đường dẫn Shopee** (gian hàng và từng sản phẩm). Để trống thì mọi nút "Mua trên Shopee" ẩn |
 | `analytics.js` | Google Analytics (dự án Firebase `aura-keychain`), tự nạp khi khách vào trang |
 | `sitemap.xml`, `robots.txt` | Cho Google Search Console. Thêm trang mới thì thêm vào `sitemap.xml` |
 | `google*.html` | Tệp xác minh Google Search Console: không xóa, không sửa |

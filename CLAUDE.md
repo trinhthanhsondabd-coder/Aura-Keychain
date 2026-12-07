@@ -18,8 +18,12 @@ Cấu trúc tệp: xem `README.md`.
 - Ngày 28/11/2026 nhóm quyết định **chỉ bán trên Shopee** (hàng bán thật). Web này vẫn làm tiếp nhưng **chỉ để nộp bài** môn e-marketing.
 - Web không nhận đơn: giỏ hàng và form đặt hàng đã bỏ cùng ngày, không thêm lại khi chưa được yêu cầu.
   Mã giỏ hàng cũ nằm ở commit `913a6be`.
+- Nút "Mua trên Shopee" (làm ngày 30/11/2026): đường dẫn chỉ điền ở `shopee.js` (`shop` và `sanPham`, tên khớp `products.js`);
+  đã điền gian hàng `https://shopee.vn/aurahakeychain` và 5 mẫu Cà Chua mèo (`https://shopee.vn/product/1661078832/45722765752/`). Các mẫu chưa có link riêng tự dẫn về gian hàng. Đổi tên hay thêm sản phẩm thì sửa cả `shopee.js`.
+  Trang mới phải nạp `shopee.js` (trước `script.js` nếu có).
+  Shop không phải Mall hay Yêu Thích nên không dùng được Shopee Open Platform.
 - Không thêm lại dòng "Website thực hành – không bán hàng thật" (yêu cầu này trong tài liệu Drive "Chỉnh sửa" là sơ suất).
-- Không hiển thị tồn kho cho tới khi có số thật.
+- Tồn kho (`ton` trong `products.js`): chỉ điền cho mẫu đã có số thật từ Shopee (hiện là 5 mẫu Cà Chua mèo); bỏ trống thì ẩn.
 - Phí giao 25.000đ toàn quốc, miễn phí từ 199.000đ: ghi ở `chinh-sach.html` và Hero Banner.
 - Đầu trang và chân trang lặp ở mọi tệp HTML (4 trang chính, `blog.html` và các tệp `blog-*.html`).
 - Bài blog là HTML tĩnh, ghi sẵn giá, phí giao và ưu đãi: đổi giá hay chính sách thì sửa cả trong bài.
