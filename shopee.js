@@ -22,7 +22,12 @@ const SHOPEE = {
     "Woodstock": "",
     "Cỏ xoáy may mắn": "",
     "Mèo cỏ bốn lá": "",
-    "Ếch ộp": ""
+    "Ếch ộp": "",
+    "Gấu cỏ bốn lá": "",
+    "Bông hoa": "",
+    "Bánh quy gấu": "",
+    "Ngôi sao hy vọng": "",
+    "Cây thông gấu": ""
   }
 };
 

@@ -44,7 +44,17 @@ const GROUPS = [
     sanPham: [
       { ten: "Cỏ xoáy may mắn", gia: 42000, anh: [{ f: "co-xoay-1", cao: 1280 }, { f: "co-xoay-2", cao: 1280 }, { f: "co-xoay-3", cao: 1280 }] },
       { ten: "Mèo cỏ bốn lá", gia: 30000, anh: [{ f: "co-bon-la-1", cao: 1280 }, { f: "co-bon-la-2", cao: 960 }] },
-      { ten: "Ếch ộp", gia: 32000, anh: [{ f: "ech-op-1", cao: 1173 }] }
+      { ten: "Ếch ộp", gia: 32000, anh: [{ f: "ech-op-1", cao: 1173 }] },
+      { ten: "Gấu cỏ bốn lá", gia: 28000, anh: [{ f: "gau-co-1", cao: 960 }] },
+      { ten: "Bông hoa", gia: 32000, anh: [{ f: "bong-hoa-1", cao: 960 }] }
+    ]
+  },
+  {
+    id: "giang-sinh", ten: "Giáng sinh",
+    sanPham: [
+      { ten: "Bánh quy gấu", gia: 28000, anh: [{ f: "banh-quy-gau-1", cao: 960 }, { f: "banh-quy-gau-2", cao: 960 }] },
+      { ten: "Ngôi sao hy vọng", gia: 28000, anh: [{ f: "sao-hy-vong-1", cao: 960 }] },
+      { ten: "Cây thông gấu", gia: 32000, anh: [{ f: "cay-thong-gau-1", cao: 960 }] }
     ]
   }
 ];
