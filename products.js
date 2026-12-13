@@ -35,8 +35,8 @@ const GROUPS = [
     id: "peanuts", ten: "Peanuts",
     sanPham: [
       { ten: "Combo Peanuts", gia: 40000, anh: [{ f: "peanuts-combo-1", cao: 1199 }] },
-      { ten: "Snoopy", gia: 25000, anh: [{ f: "snoopy-1", cao: 1199 }] },
-      { ten: "Woodstock", gia: 20000, anh: [{ f: "woodstock-1", cao: 1199 }] }
+      { ten: "Snoopy", gia: 28000, anh: [{ f: "snoopy-1", cao: 1199 }] },
+      { ten: "Woodstock", gia: 23000, anh: [{ f: "woodstock-1", cao: 1199 }] }
     ]
   },
   {
@@ -44,7 +44,7 @@ const GROUPS = [
     sanPham: [
       { ten: "Cỏ xoáy may mắn", gia: 42000, anh: [{ f: "co-xoay-1", cao: 1280 }, { f: "co-xoay-2", cao: 1280 }, { f: "co-xoay-3", cao: 1280 }] },
       { ten: "Mèo cỏ bốn lá", gia: 30000, anh: [{ f: "co-bon-la-1", cao: 1280 }, { f: "co-bon-la-2", cao: 960 }] },
-      { ten: "Ếch ộp", gia: 30000, anh: [{ f: "ech-op-1", cao: 1173 }] }
+      { ten: "Ếch ộp", gia: 32000, anh: [{ f: "ech-op-1", cao: 1173 }] }
     ]
   }
 ];
