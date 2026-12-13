@@ -12,11 +12,11 @@ Cấu trúc tệp: xem `README.md`.
 ## Nơi triển khai
 - Trang: https://aura-keychain.vercel.app. Repo công khai: `trinhthanhsondabd-coder/Aura-Keychain`
   (ngày 11/12/2026 người dùng chuyển từ `2311554146-maker`; địa chỉ cũ tự chuyển hướng).
-- **Đẩy lên nhánh `main` là Vercel tự deploy production** (cần kiểm tra lại: Vercel vẫn nối GitHub bằng tài khoản cũ nên
-  có thể không còn tự chạy; nếu vậy dùng `vercel deploy --prod` ở thư mục này). Chỉ đẩy khi người dùng đồng ý.
+- **Vercel không còn tự deploy khi push** (xác nhận 13/12/2026, từ khi repo đổi chủ): sau khi push phải chạy
+  `vercel deploy --prod` ở thư mục này. Chỉ đẩy hay deploy khi người dùng đồng ý.
 - Trước khi push: `gh auth switch -u trinhthanhsondabd-coder`, push xong chuyển lại tài khoản đang dùng trước đó.
 - Kế hoạch của người dùng: Vercel (nhóm `emarketing`) và Firebase `aura-keychain` (tài khoản trường) cũng sẽ về tài khoản cá nhân;
-  khi mời cộng tác viên, người dùng sẽ nhờ **gỡ dự án khỏi Vercel** để cộng tác viên deploy bằng Vercel của họ. Chưa làm việc nào ngoài repo.
+  khi mời cộng tác viên, người dùng sẽ nhờ **gỡ dự án khỏi Vercel** để cộng tác viên deploy bằng Vercel của họ. Đã xong GitHub và Firebase (11/12/2026); Vercel còn ở nhóm `emarketing`.
 
 ## Bán hàng
 - Ngày 28/11/2026 nhóm quyết định **chỉ bán trên Shopee** (hàng bán thật). Web này vẫn làm tiếp nhưng **chỉ để nộp bài** môn e-marketing.
