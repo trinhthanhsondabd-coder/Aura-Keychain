@@ -16,7 +16,7 @@ Cấu trúc tệp: xem `README.md`.
 - Thêm dịch vụ bên thứ ba thì phải cập nhật `Content-Security-Policy` trong `vercel.json`.
 
 ## Nơi triển khai
-- Trang: https://aura-keychain.vercel.app. Repo công khai: `trinhthanhsondabd-coder/Aura-Keychain`
+- Trang: https://aura-keychain.vercel.app. Repo riêng tư (từ 14/12/2026): `trinhthanhsondabd-coder/Aura-Keychain`
   (ngày 11/12/2026 người dùng chuyển từ `2311554146-maker`; địa chỉ cũ tự chuyển hướng).
 - **Vercel không còn tự deploy khi push** (xác nhận 13/12/2026, từ khi repo đổi chủ): sau khi push phải chạy
   `vercel deploy --prod` ở thư mục này. Chỉ đẩy hay deploy khi người dùng đồng ý.
