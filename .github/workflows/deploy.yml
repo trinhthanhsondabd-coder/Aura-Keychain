@@ -1,0 +1,45 @@
+# Đẩy lên nhánh main là tự deploy lên Vercel của người phụ trách triển khai.
+# Cần 3 secret trong Settings -> Secrets and variables -> Actions:
+#   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID  (cách lấy: xem README.md)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Hai lần push sát nhau thì chạy lần lượt, không cắt ngang lần đang deploy
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Kiểm tra secret
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Thiếu secret VERCEL_TOKEN, VERCEL_ORG_ID hoặc VERCEL_PROJECT_ID (xem README.md)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Ghim phiên bản để công cụ cầm token không tự đổi
+      - name: Deploy bản production
+        run: npx --yes vercel@66.6.0 deploy --prod --yes --token="$VERCEL_TOKEN"

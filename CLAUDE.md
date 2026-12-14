@@ -21,7 +21,8 @@ Cấu trúc tệp: xem `README.md`.
 - Ngày 14/12/2026 chủ dự án **đã xóa dự án Vercel** cũ để cộng tác viên deploy bằng tài khoản Vercel của mình.
   Deploy: `vercel deploy --prod` trong thư mục mã, đặt tên dự án `aura-keychain` để giữ địa chỉ trên.
   Nếu địa chỉ khác đi thì sửa `canonical`, `sitemap.xml`, `robots.txt`, Google Analytics và Search Console.
-- Đẩy mã không chắc tự deploy: sau khi push hãy kiểm tra trang thật. Chỉ đẩy hay deploy khi người phụ trách đồng ý.
+- Push lên `main` thì GitHub Actions (`.github/workflows/deploy.yml`) deploy sang Vercel của cộng tác viên; cần 3 secret
+  (xem `README.md`). Sau khi push, kiểm tra lần chạy trong tab Actions và trang thật. Chỉ đẩy hay deploy khi người phụ trách đồng ý.
 - Firebase `aura-keychain` thuộc tài khoản cá nhân của chủ dự án.
 
 ## Bán hàng

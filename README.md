@@ -2,11 +2,11 @@
 
 Trang giới thiệu móc khóa vải nỉ, chia theo nhóm sản phẩm. Chỉ dùng HTML, CSS và JavaScript thuần, không cần bước build.
 
-**Xem trang:** https://aura-keychain.vercel.app (đẩy mã lên nhánh `main` là Vercel tự cập nhật).
+**Xem trang:** https://aura-keychain.vercel.app (đẩy mã lên nhánh `main` là GitHub Actions tự deploy, xem mục Triển khai).
 
 ## Các nhóm sản phẩm
 
-Cà Chua mèo · Pudding mèo · Ngôi sao mèo · Peanuts · Cỏ may mắn & Ếch ộp
+Cà Chua mèo · Pudding mèo · Ngôi sao mèo · Peanuts · Cỏ may mắn & Ếch ộp · Giáng sinh
 
 ## Cấu trúc
 
@@ -24,6 +24,19 @@ Cà Chua mèo · Pudding mèo · Ngôi sao mèo · Peanuts · Cỏ may mắn & �
 | `sitemap.xml`, `robots.txt` | Cho Google Search Console. Thêm trang mới thì thêm vào `sitemap.xml` |
 | `google*.html` | Tệp xác minh Google Search Console: không xóa, không sửa |
 | `anh/` | Ảnh sản phẩm (mỗi ảnh hai cỡ: `-480.webp` và `-960.webp`), hình Hero Banner (`hero-khau.svg`), logo và biểu tượng tab |
+
+## Triển khai tự động
+
+Đẩy lên nhánh `main` thì `.github/workflows/deploy.yml` deploy bản production sang Vercel. Cần làm một lần:
+
+1. Người giữ dự án Vercel tạo token tại https://vercel.com/account/tokens (chọn đúng phạm vi chứa dự án, có hạn dùng).
+2. Trong thư mục đã deploy của người đó, mở `.vercel/project.json` để lấy `orgId` và `projectId`.
+3. Chủ repo vào **Settings → Secrets and variables → Actions → New repository secret**, tạo ba secret:
+   `VERCEL_TOKEN`, `VERCEL_ORG_ID` (giá trị `orgId`), `VERCEL_PROJECT_ID` (giá trị `projectId`).
+4. Vào tab **Actions → Deploy → Run workflow** để chạy thử.
+
+Token là bí mật: chỉ dán vào ô secret của GitHub, không ghi vào tệp, không gửi qua chat công khai.
+Ai có quyền đẩy mã đều có thể sửa workflow để dùng token, nên chỉ mời người tin cậy. Token hết hạn thì tạo lại.
 
 ## Chạy thử trên máy
 
