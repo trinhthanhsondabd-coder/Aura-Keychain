@@ -5,6 +5,12 @@ Tên hiển thị là **Aura KeyChain**; thư mục trên máy vẫn tên `AuraH
 Trang giới thiệu móc khóa vải nỉ. Mọi chữ hiển thị cho khách và mọi giải thích cho người dùng bằng **tiếng Việt**.
 Cấu trúc tệp: xem `README.md`.
 
+## Kiểm tra trạng thái trước khi sửa (nhiều người cùng làm)
+- Chạy `git fetch`, `git status -sb`, `git log --oneline HEAD..origin/main`; có commit mới thì `git pull --ff-only`
+  rồi mới sửa. Không `push --force`, không ghi đè thay đổi của người khác.
+- So trang thật với mã nguồn trước khi deploy, vì người khác có thể đã deploy bản khác.
+- Nếu có `GHI-CHU-TIEN-DO.md` (chỉ trên máy của chủ dự án) thì đọc trước.
+
 ## Ràng buộc
 - HTML, CSS, JavaScript thuần. Không framework, không bước build.
 - Thêm dịch vụ bên thứ ba thì phải cập nhật `Content-Security-Policy` trong `vercel.json`.
