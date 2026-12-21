@@ -28,7 +28,7 @@
     const first = p.anh[0];
     const img = el("img", {
       alt: p.ten, width: 480, height: 600, decoding: "async",
-      sizes: "(max-width: 560px) 46vw, (max-width: 960px) 31vw, 260px"
+      sizes: "(max-width: 619px) 47vw, (max-width: 959px) 31vw, (max-width: 1279px) 23vw, (max-width: 1599px) 18vw, 15vw"
     });
     // Ảnh sản phẩm nằm dưới Hero Banner nên đều tải trễ. Đặt loading TRƯỚC src để trình duyệt áp dụng đúng.
     img.loading = "lazy";

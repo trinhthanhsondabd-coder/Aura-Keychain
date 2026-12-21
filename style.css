@@ -1,5 +1,6 @@
 /* Aura KeyChain – màu lấy theo logo: hồng, nâu, xanh cỏ. Ưu tiên điện thoại. */
 :root {
+  color-scheme: light dark;
   --bg: #fff4f6; --surface: #ffffff; --ink: #4a2c2a; --muted: #7d5f5c;
   --pink: #b8336a; --on-pink: #ffffff; --soft: #ffe3ea; --green: #3f7a34;
   --line: #f4d3dc; --shadow: 0 10px 28px rgba(120, 40, 70, .14);
