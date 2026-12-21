@@ -27,7 +27,8 @@ const SHOPEE = {
     "Bông hoa": "",
     "Bánh quy gấu": "",
     "Ngôi sao hy vọng": "",
-    "Cây thông gấu": ""
+    "Cây thông gấu": "",
+    "Hộp quà bling bling": ""
   }
 };
 

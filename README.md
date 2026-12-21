@@ -6,7 +6,7 @@ Trang giới thiệu móc khóa vải nỉ, chia theo nhóm sản phẩm. Chỉ 
 
 ## Các nhóm sản phẩm
 
-Cà Chua mèo · Pudding mèo · Ngôi sao mèo · Peanuts · Cỏ may mắn & Ếch ộp · Giáng sinh
+Cà Chua mèo · Pudding mèo · Ngôi sao mèo · Peanuts · Cỏ may mắn & Ếch ộp · Giáng sinh · Hộp quà
 
 ## Cấu trúc
 
