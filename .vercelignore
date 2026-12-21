@@ -1,6 +1,7 @@
 .env*
 .vercel
 .claude
+.agents
 README.md
 CLAUDE.md
 AGENTS.md
