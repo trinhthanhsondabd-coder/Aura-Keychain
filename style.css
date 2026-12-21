@@ -29,11 +29,11 @@ button { font: inherit; cursor: pointer; }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 10px 0; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; color: var(--pink); text-decoration: none; }
 .brand img { border-radius: 14px; background: #fff; }
-.pages { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.pages a { display: block; padding: 8px 12px; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; }
+.pages { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pages a { display: block; padding: 8px 12px; border-bottom: 3px solid transparent; font-weight: 600; white-space: nowrap; text-decoration: none; }
 .pages a:hover { color: var(--pink); }
 .pages a[aria-current] { border-bottom-color: var(--pink); color: var(--pink); }
-@media (max-width: 420px) { .pages { flex-wrap: wrap; gap: 0; } .pages a { padding: 8px 6px; font-size: .9rem; } }
+@media (max-width: 560px) { .pages { gap: 0; } .pages a { padding: 8px 8px; font-size: .92rem; } }
 
 /* Hero Banner trang chủ: chữ bên trái, hình bên phải, nền pastel ấm (giữ nguyên cả ở chế độ tối) */
 .hero { display: grid; align-items: center; gap: 4px; overflow: hidden; width: min(1120px, 100% - 28px); margin: 14px auto; padding: 28px 22px 0; border-radius: 32px; background: linear-gradient(135deg, #fff3dc 0%, #ffe6df 55%, #ffdde8 100%); color: #4a2c2a; }
