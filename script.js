@@ -48,7 +48,10 @@
     const stock = stockText(p);
     if (stock) item.append(el("p", { className: "stock", textContent: stock }));
     const buy = el("a", { className: "buy", textContent: "Mua trên Shopee" });
-    if (ganShopee(buy, p.ten)) item.append(buy);   // chưa có đường dẫn thì không hiện nút
+    const acts = el("div", { className: "acts" });
+    if (window.GioHang) acts.append(GioHang.nut(p));
+    if (ganShopee(buy, p.ten)) acts.append(buy);   // chưa có đường dẫn thì không hiện nút
+    if (acts.children.length) item.append(acts);
     return item;
   }
 
@@ -90,6 +93,7 @@
     $("#vStock").textContent = stock;
     $("#vStock").hidden = !stock;
     $("#vBuy").hidden = !ganShopee($("#vBuy"), current.ten);
+    if (window.GioHang) GioHang.gan($("#vCart"), current);
     $("#vPrev").hidden = $("#vNext").hidden = !many;
   }
 

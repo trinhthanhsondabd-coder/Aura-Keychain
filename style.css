@@ -227,3 +227,42 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* ---------- Giỏ hàng ---------- */
+.acts { display: flex; flex-direction: column; gap: 6px; margin: 0 10px 12px; }
+.acts .buy { margin: 0; }
+.addcart { display: block; width: 100%; padding: 8px; border: 2px solid var(--pink); border-radius: 999px; background: transparent; color: var(--pink); font: inherit; font-size: .88rem; font-weight: 700; line-height: 1.35; cursor: pointer; }
+.addcart:hover:not(:disabled) { background: var(--soft); }
+.addcart:disabled { border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.vacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.vacts .addcart { width: auto; padding-inline: 22px; }
+.vacts .buy, .vtext .vacts .buy { margin: 0; }
+.cart-fab { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--pink); color: var(--on-pink); font: inherit; font-weight: 800; box-shadow: var(--shadow); cursor: pointer; }
+.cart-fab[hidden] { display: none; }
+#cart { width: min(94vw, 520px); max-height: 94dvh; padding: 18px 16px 16px; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow-y: auto; overscroll-behavior: contain; }
+#cart::backdrop { background: rgba(30, 12, 18, .75); }
+#cart h2 { margin: 0 36px 10px 0; color: var(--pink); font-size: 1.3rem; }
+#cart .close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.cart-list { margin: 0; padding: 0; list-style: none; }
+.cart-list li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.cart-name { display: flex; flex-direction: column; min-width: 0; }
+.cart-name span { color: var(--muted); font-size: .85rem; }
+.cart-qty { display: flex; align-items: center; gap: 8px; }
+.qty { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: var(--soft); color: var(--ink); font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.qty:disabled { opacity: .4; cursor: not-allowed; }
+.cart-line { min-width: 76px; text-align: right; color: var(--pink); }
+.cart-empty, .cart-hint { margin: 10px 0; color: var(--muted); font-size: .92rem; }
+.cart-sum { margin: 10px 0 0; }
+.cart-sum p { display: flex; justify-content: space-between; margin: 4px 0; }
+.cart-sum .total { margin-top: 8px; padding-top: 8px; border-top: 2px solid var(--line); font-size: 1.1rem; }
+.cart-sum .total b { color: var(--pink); }
+.cart-form { display: grid; gap: 10px; margin-top: 12px; }
+.cart-field { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+.cart-field input, .cart-field textarea, .cart-field select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-weight: 400; }
+.cart-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cart-actions .buy { flex: 1 1 180px; margin: 0; border: 0; font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; }
+.cart-actions .buy:disabled { opacity: .5; cursor: not-allowed; }
+.cart-actions .buy.alt { background: var(--soft); color: var(--pink); }
+.cart-clear { margin-top: 10px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: .88rem; text-decoration: underline; cursor: pointer; }
+.cart-status { min-height: 1.4em; margin: 10px 0 0; color: var(--green); font-size: .9rem; font-weight: 600; }
+.cart-preview { width: 100%; margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: .85rem; }
