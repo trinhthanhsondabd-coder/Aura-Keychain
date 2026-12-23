@@ -274,3 +274,9 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 .vc-btn:hover { background: var(--soft); }
 .vc [hidden] { display: none; }
 .vc-msg { margin: 6px 0 0; color: var(--muted); font-size: .88rem; min-height: 1.2em; }
+
+/* ---------- Nút lên đầu trang ---------- */
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 19; width: 46px; height: 46px; padding: 0; border: 2px solid var(--pink); border-radius: 50%; background: var(--surface); color: var(--pink); font: inherit; font-size: 1.4rem; font-weight: 800; line-height: 1; box-shadow: var(--shadow); cursor: pointer; }
+.to-top:hover { background: var(--pink); color: var(--on-pink); }
+.to-top[hidden] { display: none; }
+.cart-fab:not([hidden]) ~ .to-top { bottom: 78px; }
