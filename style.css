@@ -282,7 +282,8 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 .cart-fab:not([hidden]) ~ .to-top { bottom: 84px; }
 
 /* ---------- Nút Zalo (xếp trên nút Lên đầu trang, góc phải dưới) ---------- */
-.zalo-btn { position: fixed; right: 16px; bottom: 84px; z-index: 19; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #0068ff; color: #ffffff; font-weight: 800; font-size: .95rem; letter-spacing: -.02em; line-height: 1; text-decoration: none; box-shadow: var(--shadow); }
+.zalo-btn { position: fixed; right: 16px; bottom: 84px; z-index: 19; display: block; width: 56px; height: 56px; overflow: hidden; border: 2px solid #0068ff; border-radius: 50%; background: #ffffff; box-shadow: var(--shadow); }
+.zalo-btn img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .zalo-btn:hover { filter: brightness(1.1); transform: translateY(-2px); text-decoration: none; }
 .zalo-btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 6px #0068ff; }
 .cart-fab:not([hidden]) ~ .zalo-btn { bottom: 152px; }
