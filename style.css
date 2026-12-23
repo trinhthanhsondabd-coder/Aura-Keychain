@@ -294,3 +294,8 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 .mess-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .mess-btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 6px #0099ff; }
 .cart-fab:not([hidden]) ~ .mess-btn { bottom: 220px; }
+
+/* ---------- Điện thoại: chỉ giữ nút Giỏ hàng, ẩn Lên đầu trang / Zalo / Messenger ---------- */
+@media (max-width: 700px) {
+  .to-top, .zalo-btn, .mess-btn { display: none !important; }
+}
