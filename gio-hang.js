@@ -20,6 +20,7 @@
      Lưu ý: trang tĩnh nên mã nằm trong mã nguồn và ai cũng đọc được; shop kiểm tra lại mã khi xác nhận đơn. */
   const VOUCHERS = [];
   const KEY_MA = "aura-gio-hang-ma";
+  const KEY_DON = "aura-ma-don";
 
   const SP = new Map();
   GROUPS.forEach((g) => g.sanPham.forEach((p) => SP.set(p.ten, p)));
@@ -241,12 +242,31 @@
     preview.hidden = true;
   }
 
+  /* ---------- Mã đơn hàng ---------- */
+  /* Dạng AK-YYMMDD-XXXX (4 ký tự ngẫu nhiên, bỏ ký tự dễ nhầm 0/O, 1/I). Cùng một giỏ (cùng món, số lượng, mã giảm) thì giữ nguyên mã
+     để bấm gửi lại không tạo mã mới. Mã nằm trong nội dung đơn; shop tìm lại đơn bằng cách tìm mã trong cuộc trò chuyện. */
+  function layMaDon() {
+    const sig = JSON.stringify([gio, maDung]);
+    try {
+      const cu = JSON.parse(localStorage.getItem(KEY_DON) || "null");
+      if (cu && cu.sig === sig && /^AK-\d{6}-[A-Z2-9]{4}$/.test(cu.ma)) return cu.ma;
+    } catch (e) { /* bỏ qua */ }
+    const bang = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const rnd = crypto.getRandomValues(new Uint8Array(4));
+    const hau = Array.from(rnd, (b) => bang[b % bang.length]).join("");
+    const d = new Date();
+    const ngay = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const ma = "AK-" + ngay + "-" + hau;
+    try { localStorage.setItem(KEY_DON, JSON.stringify({ sig, ma })); } catch (e) { /* bỏ qua */ }
+    return ma;
+  }
+
   /* ---------- Soạn và gửi đơn ---------- */
-  function noiDung() {
+  function noiDung(maDon) {
     const t = tinh(), tt = t.tt, phi = t.phi;
     const dongText = dong().map((d) => "- " + d.p.ten + " x" + d.q + ": " + money(d.p.gia * d.q));
     return [
-      "ĐƠN HÀNG TỪ WEBSITE AURA KEYCHAIN",
+      "ĐƠN HÀNG " + maDon + " TỪ WEBSITE AURA KEYCHAIN",
       ...dongText,
       "Tạm tính: " + money(tt),
       ...(t.v ? ["Mã giảm giá: " + t.v.ma + (t.giam > 0 ? " (-" + money(t.giam) + ")" : " (miễn phí giao hàng)")] : []),
@@ -276,14 +296,15 @@
     if (!soMon()) return;
     const loi = hopLe();
     if (loi) { status.textContent = loi; return; }
-    const text = noiDung();
+    const maDon = layMaDon();
+    const text = noiDung(maDon);
     let daChep = false;
     try { await navigator.clipboard.writeText(text); daChep = true; } catch (e) { /* trình duyệt chặn: hiện ô để sao chép tay */ }
     preview.value = text;
     preview.hidden = daChep;
-    status.textContent = daChep
+    status.textContent = "Mã đơn của bạn: " + maDon + ". " + (daChep
       ? "Đã sao chép đơn hàng. Messenger sẽ mở với nội dung đơn soạn sẵn trong ô tin nhắn: bạn bấm Gửi để shop nhận đơn. Nếu ô tin nhắn trống, hãy dán nội dung đã sao chép rồi gửi."
-      : "Không tự sao chép được. Messenger sẽ mở với nội dung đơn soạn sẵn; nếu ô tin nhắn trống, hãy chọn toàn bộ nội dung đơn bên dưới, sao chép rồi dán vào cuộc trò chuyện " + kenh + ".";
+      : "Không tự sao chép được. Messenger sẽ mở với nội dung đơn soạn sẵn; nếu ô tin nhắn trống, hãy chọn toàn bộ nội dung đơn bên dưới, sao chép rồi dán vào cuộc trò chuyện " + kenh + ".");
     // m.me hỗ trợ ?text= để điền sẵn tin nhắn (khách vẫn phải bấm Gửi). Đơn quá dài thì bỏ ?text= và dùng bản đã sao chép.
     const dich = url + "?text=" + encodeURIComponent(text);
     window.open(dich.length <= 1900 ? dich : url, "_blank", "noopener");
