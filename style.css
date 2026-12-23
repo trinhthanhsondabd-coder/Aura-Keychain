@@ -266,3 +266,11 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 .cart-clear { margin-top: 10px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: .88rem; text-decoration: underline; cursor: pointer; }
 .cart-status { min-height: 1.4em; margin: 10px 0 0; color: var(--green); font-size: .9rem; font-weight: 600; }
 .cart-preview { width: 100%; margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: .85rem; }
+.vc-wrap { margin-top: 10px; }
+.vc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vc-input { flex: 1 1 160px; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; text-transform: uppercase; }
+.vc-input::placeholder { text-transform: none; }
+.vc-btn { padding: 9px 16px; border: 2px solid var(--pink); border-radius: 999px; background: transparent; color: var(--pink); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.vc-btn:hover { background: var(--soft); }
+.vc [hidden] { display: none; }
+.vc-msg { margin: 6px 0 0; color: var(--muted); font-size: .88rem; min-height: 1.2em; }
