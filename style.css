@@ -213,7 +213,7 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 #viewer { width: min(94vw, 560px); max-height: 94dvh; padding: 0; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 #viewer:modal { overscroll-behavior: contain; }
 #viewer::backdrop { background: rgba(30, 12, 18, .75); overflow: hidden; overscroll-behavior: contain; }
-#vImg { display: block; width: 100%; height: auto; max-height: calc(94dvh - 150px); object-fit: contain; background: var(--soft); }
+#vImg { display: block; width: 100%; height: auto; max-height: calc(94dvh - 280px); object-fit: contain; background: var(--soft); }
 .vbar { display: flex; align-items: center; gap: 10px; min-height: 90px; padding: 10px 12px; }
 .vtext { flex: 1; text-align: center; }
 .vtext h2 { margin: 0; font-size: 1.05rem; }
