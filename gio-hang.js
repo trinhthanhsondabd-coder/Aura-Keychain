@@ -129,6 +129,11 @@
 
   /* ---------- Giao diện giỏ hàng ---------- */
   const fab = el("button", { type: "button", className: "cart-fab", hidden: true });
+  // Máy tính: chữ "Giỏ hàng · n". Điện thoại: biểu tượng giỏ hàng trên nút tròn kèm huy hiệu số lượng (CSS chọn cái nào hiện).
+  const fabLabel = el("span", { className: "cart-label" });
+  const fabIcon = el("img", { className: "cart-icon", src: "anh/cart-icon.svg", alt: "", width: 28, height: 28 });
+  const fabBadge = el("span", { className: "cart-badge" });
+  fab.append(fabLabel, fabIcon, fabBadge);
   const status = el("p", { className: "cart-status", role: "status" });
   const list = el("ul", { className: "cart-list" });
   const empty = el("p", { className: "cart-empty", textContent: "Giỏ hàng đang trống. Chọn mẫu bạn thích rồi bấm \"Thêm vào giỏ\"." });
@@ -207,7 +212,8 @@
   function capNhat() {
     const n = soMon();
     fab.hidden = n === 0;
-    fab.textContent = "Giỏ hàng · " + n;
+    fabLabel.textContent = "Giỏ hàng · " + n;
+    fabBadge.textContent = n > 99 ? "99+" : String(n);
     fab.setAttribute("aria-label", "Mở giỏ hàng, " + n + " sản phẩm");
 
     list.replaceChildren(...dong().map(dongSp));
