@@ -11,7 +11,7 @@
   const MIEN_PHI_TU = 199000;  // freeship cho đơn từ mức này
   const FACEBOOK = "https://m.me/aurakeychain.25";
 
-  /* Voucher: thêm mã mới bằng cách thêm một dòng vào danh sách. Để trống thì ô nhập mã giảm giá bị ẩn.
+  /* Voucher: thêm mã mới bằng cách thêm một dòng vào danh sách. Để trống thì ô nhập vẫn hiển thị và báo "chưa có mã nào đang áp dụng".
      - ma: mã (viết HOA, không dấu cách).
      - loai: "phanTram" (giaTri là %, có thể thêm toiDa là số tiền giảm tối đa), "soTien" (giaTri là số tiền giảm) hoặc "freeship" (miễn phí giao hàng).
      - toiThieu: tạm tính tối thiểu để áp dụng (không bắt buộc).
@@ -227,7 +227,7 @@
       luu();
     }
     const tt = t.tt, phi = t.phi;
-    vcWrap.hidden = VOUCHERS.length === 0 || n === 0;
+    vcWrap.hidden = n === 0;
     vcInput.hidden = vcApply.hidden = !!t.v;
     vcRemove.hidden = !t.v;
     if (t.v) vcMsg.textContent = "Đang áp dụng mã " + t.v.ma + (t.v.moTa ? ": " + t.v.moTa : ".");
@@ -296,7 +296,7 @@
     const ma = vcInput.value.trim().toUpperCase().replace(/\s+/g, "");
     if (!ma) { vcMsg.textContent = "Vui lòng nhập mã giảm giá."; return; }
     const v = VOUCHERS.find((x) => x.ma === ma);
-    if (!v) { vcMsg.textContent = "Mã giảm giá không đúng."; return; }
+    if (!v) { vcMsg.textContent = VOUCHERS.length ? "Mã giảm giá không đúng." : "Hiện shop chưa có mã giảm giá nào đang áp dụng."; return; }
     const loi = kiemTra(v, tamTinh());
     if (loi) { vcMsg.textContent = loi; return; }
     maDung = ma;
