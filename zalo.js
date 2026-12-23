@@ -1,5 +1,5 @@
-/* Nút nổi "Chat Zalo": mở cuộc trò chuyện Zalo với shop bằng số điện thoại ghi trên web (0399030659).
-   Đặt ở góc trái dưới để không trùng nút Giỏ hàng và nút Lên đầu trang ở góc phải. Chỉ dùng textContent. */
+/* Nút tròn Zalo: mở cuộc trò chuyện Zalo với shop bằng số điện thoại ghi trên web (0399030659).
+   Xếp ngay trên nút Lên đầu trang ở góc phải dưới (và trên nút Giỏ hàng khi có). Chỉ dùng textContent. */
 (function () {
   "use strict";
 
@@ -9,7 +9,7 @@
   a.href = "https://zalo.me/" + SDT;
   a.target = "_blank";
   a.rel = "noopener";
-  a.textContent = "Chat Zalo";
+  a.textContent = "Zalo";
   a.setAttribute("aria-label", "Nhắn tin Zalo với Aura KeyChain, số " + SDT);
   a.title = "Nhắn tin Zalo: " + SDT;
   document.body.append(a);
