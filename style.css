@@ -287,3 +287,10 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 .zalo-btn:hover { filter: brightness(1.1); transform: translateY(-2px); text-decoration: none; }
 .zalo-btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 6px #0068ff; }
 .cart-fab:not([hidden]) ~ .zalo-btn { bottom: 152px; }
+
+/* ---------- Nút Messenger (xếp trên nút Zalo) ---------- */
+.mess-btn { position: fixed; right: 16px; bottom: 152px; z-index: 19; display: block; width: 56px; height: 56px; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: var(--shadow); }
+.mess-btn img { display: block; width: 100%; height: 100%; }
+.mess-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.mess-btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 6px #0099ff; }
+.cart-fab:not([hidden]) ~ .mess-btn { bottom: 220px; }
