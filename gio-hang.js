@@ -1,5 +1,5 @@
 /* Giỏ hàng cho Aura KeyChain: lưu trên trình duyệt của khách (localStorage), không gửi dữ liệu đi đâu.
-   Khách bấm "Gửi đơn qua Zalo/Facebook": đơn được soạn sẵn, sao chép vào bộ nhớ tạm rồi mở cuộc trò chuyện với shop.
+   Khách bấm "Gửi đơn qua Facebook": đơn được soạn sẵn, sao chép vào bộ nhớ tạm rồi mở cuộc trò chuyện Messenger với shop.
    Shop xác nhận đơn và nhận tiền thủ công (chuyển khoản hoặc COD). Trang không thu thông tin thẻ.
    Giá lấy từ products.js. Phí giao và mức miễn phí lấy từ hằng số bên dưới, khớp chinh-sach.html.
    Chỉ dùng textContent, không dùng innerHTML. */
@@ -9,7 +9,6 @@
   const KEY = "aura-gio-hang";
   const PHI_GIAO = 25000;      // đồng giá toàn quốc
   const MIEN_PHI_TU = 199000;  // freeship cho đơn từ mức này
-  const ZALO = "https://zalo.me/0399030659";
   const FACEBOOK = "https://m.me/aurakeychain.25";
 
   const SP = new Map();
@@ -106,8 +105,7 @@
   const preview = el("textarea", { className: "cart-preview", readOnly: true, rows: 8, hidden: true });
   preview.setAttribute("aria-label", "Nội dung đơn hàng để sao chép");
 
-  const btnZalo = el("button", { type: "button", className: "buy", textContent: "Gửi đơn qua Zalo" });
-  const btnFb = el("button", { type: "button", className: "buy alt", textContent: "Gửi đơn qua Facebook" });
+  const btnFb = el("button", { type: "button", className: "buy", textContent: "Gửi đơn qua Facebook" });
   const btnClear = el("button", { type: "button", className: "cart-clear", textContent: "Xóa giỏ hàng" });
   const btnClose = el("button", { type: "button", className: "close", textContent: "×" });
   btnClose.setAttribute("aria-label", "Đóng giỏ hàng");
@@ -124,7 +122,7 @@
     btnClose,
     el("h2", { id: "cartTitle", textContent: "Giỏ hàng" }),
     list, empty, rows, goiY, form,
-    el("div", { className: "cart-actions" }, btnZalo, btnFb),
+    el("div", { className: "cart-actions" }, btnFb),
     btnClear, status, preview);
   dlg.setAttribute("aria-labelledby", "cartTitle");
   dlg.setAttribute("closedby", "any");
@@ -165,7 +163,7 @@
     empty.hidden = n > 0;
     list.hidden = n === 0;
     rows.hidden = form.hidden = n === 0;
-    btnZalo.disabled = btnFb.disabled = btnClear.hidden = n === 0;
+    btnFb.disabled = btnClear.hidden = n === 0;
     btnClear.hidden = n === 0;
     document.querySelector(".cart-actions").hidden = n === 0;
 
@@ -224,7 +222,6 @@
     window.open(url, "_blank", "noopener");
   }
 
-  btnZalo.addEventListener("click", () => gui("Zalo", ZALO));
   btnFb.addEventListener("click", () => gui("Facebook", FACEBOOK));
   btnClear.addEventListener("click", () => { gio = {}; luu(); capNhat(); status.textContent = "Đã xóa giỏ hàng."; });
   btnClose.addEventListener("click", () => dlg.close());
