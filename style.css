@@ -213,13 +213,14 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 #viewer { width: min(94vw, 560px); max-height: 94dvh; padding: 0; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 #viewer:modal { overscroll-behavior: contain; }
 #viewer::backdrop { background: rgba(30, 12, 18, .75); overflow: hidden; overscroll-behavior: contain; }
-#vImg { display: block; width: 100%; height: auto; max-height: calc(94dvh - 150px); object-fit: contain; background: var(--soft); }
+#vImg { display: block; width: 100%; height: auto; max-height: calc(94dvh - 280px); object-fit: contain; background: var(--soft); }
 .vbar { display: flex; align-items: center; gap: 10px; min-height: 90px; padding: 10px 12px; }
 .vtext { flex: 1; text-align: center; }
 .vtext h2 { margin: 0; font-size: 1.05rem; }
 .vtext p { margin: 2px 0 0; }
 .vtext b { color: var(--pink); font-size: 1.15rem; }
 .vtext span { color: var(--muted); font-size: .88rem; }
+.vtext .desc { margin: 8px 0 0; color: var(--ink); font-size: .9rem; line-height: 1.55; text-align: left; }
 .nav, .close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; font-size: 1.6rem; line-height: 1; }
 .nav { flex: none; background: var(--soft); color: var(--ink); }
 .close { position: absolute; top: 10px; right: 10px; z-index: 1; background: rgba(40, 20, 24, .78); color: #fff; }

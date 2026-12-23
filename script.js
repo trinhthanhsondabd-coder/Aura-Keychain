@@ -83,6 +83,8 @@
     img.src = src(photo.f, 960);
     $("#vTitle").textContent = current.ten;
     $("#vPrice").textContent = price(current);
+    $("#vDesc").textContent = current.moTa || "";
+    $("#vDesc").hidden = !current.moTa;
     $("#vCount").textContent = many ? "· ảnh " + (pos + 1) + "/" + current.anh.length : "";
     const stock = stockText(current);
     $("#vStock").textContent = stock;
