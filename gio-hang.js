@@ -217,9 +217,11 @@
     preview.value = text;
     preview.hidden = daChep;
     status.textContent = daChep
-      ? "Đã sao chép đơn hàng. Dán (giữ ô nhập tin nhắn rồi chọn Dán) vào cuộc trò chuyện " + kenh + " và gửi cho shop."
-      : "Không tự sao chép được. Hãy chọn toàn bộ nội dung đơn bên dưới, sao chép rồi dán vào cuộc trò chuyện " + kenh + ".";
-    window.open(url, "_blank", "noopener");
+      ? "Đã sao chép đơn hàng. Messenger sẽ mở với nội dung đơn soạn sẵn trong ô tin nhắn: bạn bấm Gửi để shop nhận đơn. Nếu ô tin nhắn trống, hãy dán nội dung đã sao chép rồi gửi."
+      : "Không tự sao chép được. Messenger sẽ mở với nội dung đơn soạn sẵn; nếu ô tin nhắn trống, hãy chọn toàn bộ nội dung đơn bên dưới, sao chép rồi dán vào cuộc trò chuyện " + kenh + ".";
+    // m.me hỗ trợ ?text= để điền sẵn tin nhắn (khách vẫn phải bấm Gửi). Đơn quá dài thì bỏ ?text= và dùng bản đã sao chép.
+    const dich = url + "?text=" + encodeURIComponent(text);
+    window.open(dich.length <= 1900 ? dich : url, "_blank", "noopener");
   }
 
   btnFb.addEventListener("click", () => gui("Facebook", FACEBOOK));
