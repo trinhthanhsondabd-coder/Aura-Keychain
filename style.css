@@ -225,6 +225,7 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 .nav { flex: none; background: var(--soft); color: var(--ink); }
 .close { position: absolute; top: 10px; right: 10px; z-index: 1; background: rgba(40, 20, 24, .78); color: #fff; }
 [hidden] { display: none !important; }
+.gtm-ns { display: none; visibility: hidden; border: 0; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 
