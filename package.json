@@ -1,0 +1,10 @@
+{
+  "name": "aura-keychain",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "nodemailer": "11.4.1"
+  }
+}

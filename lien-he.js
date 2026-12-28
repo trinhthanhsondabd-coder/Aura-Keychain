@@ -1,13 +1,11 @@
-/* Biểu mẫu tư vấn qua Email trên trang Liên hệ (lien-he.html):
-   Kiểm tra đầu vào chặt chẽ, chỉ dùng textContent/.value (không ghép HTML).
-   Không gửi dữ liệu về máy chủ: nội dung được soạn sẵn để khách chủ động gửi email
-   tới AuraKeychain.vn@gmail.com, kèm sao chép dự phòng vào bộ nhớ tạm. */
+/* Biểu mẫu tư vấn trên trang Liên hệ (lien-he.html):
+   Kiểm tra đầu vào ở trình duyệt để phản hồi nhanh, sau đó gửi POST JSON tới /api/lien-he
+   để máy chủ xác thực lại, chống spam và chuyển email tới hộp thư của shop.
+   Chỉ dùng textContent/.value (không ghép HTML). */
 (function () {
   "use strict";
 
-  const EMAIL_TO = "AuraKeychain.vn@gmail.com";
-  const MAX_URL_LEN = 1900;
-
+  // Giữ khớp với danh sách TOPICS trong api/lien-he.js
   const TOPICS = new Set([
     "Tư vấn chọn mẫu & quà tặng",
     "Đặt làm theo yêu cầu (màu sắc, mẫu riêng)",
@@ -25,15 +23,24 @@
   const inTopic = document.getElementById("cfTopic");
   const inQty = document.getElementById("cfQty");
   const inMsg = document.getElementById("cfMsg");
+  const inSite = document.getElementById("cfSite");
+  const btnSubmit = document.getElementById("cfSubmit");
   const counter = document.getElementById("cfCount");
   const statusEl = document.getElementById("cfStatus");
-  const previewWrap = document.getElementById("cfPreviewWrap");
-  const previewEl = document.getElementById("cfPreview");
-  const btnCopy = document.getElementById("cfCopy");
+
+  let busy = false;
 
   function setStatus(msg, isError) {
     statusEl.textContent = msg;
     statusEl.classList.toggle("is-error", !!isError);
+  }
+
+  function setBusy(state) {
+    busy = state;
+    if (btnSubmit) {
+      btnSubmit.disabled = state;
+      btnSubmit.textContent = state ? "Đang gửi yêu cầu..." : "Gửi yêu cầu tư vấn";
+    }
   }
 
   function updateCount() {
@@ -50,8 +57,8 @@
       return { error: "Vui lòng nhập họ và tên (tối đa 80 ký tự)." };
     }
 
-    const rawPhone = inPhone.value.trim();
-    const cleanPhone = rawPhone.replace(/[\s.\-()]/g, "");
+    const phone = inPhone.value.trim();
+    const cleanPhone = phone.replace(/[\s.\-()]/g, "");
     if (!/^(0|\+84)\d{9,10}$/.test(cleanPhone)) {
       inPhone.focus();
       return { error: "Số điện thoại chưa đúng định dạng Việt Nam (ví dụ: 0399030659)." };
@@ -76,41 +83,29 @@
       qty = String(num);
     }
 
-    const msg = inMsg.value.trim();
-    if (msg.length < 5 || msg.length > 600) {
+    const message = inMsg.value.trim();
+    if (message.length < 5 || message.length > 600) {
       inMsg.focus();
       return { error: "Vui lòng nhập nội dung cần tư vấn (từ 5 đến 600 ký tự)." };
     }
 
-    return { data: { name, phone: rawPhone, email, topic, qty, msg } };
+    return {
+      payload: {
+        name,
+        phone,
+        email,
+        topic,
+        qty,
+        message,
+        website: inSite ? inSite.value : ""
+      }
+    };
   }
 
-  function buildMessage(d) {
-    const lines = [
-      "YÊU CẦU TƯ VẤN TỪ WEBSITE AURA KEYCHAIN",
-      "Chủ đề: " + d.topic,
-      "Họ tên: " + d.name,
-      "Số điện thoại / Zalo: " + d.phone
-    ];
-    if (d.email) lines.push("Email: " + d.email);
-    if (d.qty) lines.push("Số lượng dự kiến: " + d.qty);
-    lines.push("", "Nội dung cần tư vấn:", d.msg);
-    return lines.join("\n");
-  }
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (busy) return;
 
-  async function copyText(text) {
-    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
-      return false;
-    }
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  async function sendEmail() {
     setStatus("", false);
     const res = validate();
     if (res.error) {
@@ -118,47 +113,32 @@
       return;
     }
 
-    const text = buildMessage(res.data);
-    const copied = await copyText(text);
+    setBusy(true);
+    try {
+      const resp = await fetch("/api/lien-he", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(res.payload)
+      });
 
-    previewEl.value = text;
-    previewWrap.hidden = false;
+      let data = {};
+      try { data = await resp.json(); } catch (err) { data = {}; }
 
-    const subject = "[Aura KeyChain] " + res.data.topic + " - " + res.data.name;
-    const mailto = "mailto:" + EMAIL_TO +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(text);
-
-    window.location.href = mailto.length <= MAX_URL_LEN
-      ? mailto
-      : "mailto:" + EMAIL_TO + "?subject=" + encodeURIComponent(subject);
-
-    setStatus(
-      copied
-        ? "Đã mở ứng dụng Email tới " + EMAIL_TO + " với nội dung soạn sẵn (đồng thời sao chép dự phòng vào bộ nhớ tạm)."
-        : "Đã mở ứng dụng Email tới " + EMAIL_TO + ". Nếu nội dung chưa tự điền, bạn có thể sao chép bên dưới.",
-      false
-    );
-  }
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    sendEmail();
-  });
-
-  if (btnCopy) {
-    btnCopy.addEventListener("click", async () => {
-      if (!previewEl.value) return;
-      const ok = await copyText(previewEl.value);
-      if (ok) {
-        setStatus("Đã sao chép nội dung email vào bộ nhớ tạm.", false);
-      } else {
-        previewEl.focus();
-        previewEl.select();
-        setStatus("Trình duyệt không cho tự sao chép — nội dung đã được bôi đen, bạn bấm Ctrl+C để sao chép.", false);
+      if (!resp.ok) {
+        setStatus(data.error || "Không thể gửi yêu cầu lúc này. Bạn vui lòng thử lại sau.", true);
+        return;
       }
-    });
-  }
+
+      setStatus("Đã gửi yêu cầu tư vấn thành công! Aura KeyChain sẽ sớm liên hệ lại với bạn.", false);
+      inQty.value = "";
+      inMsg.value = "";
+      updateCount();
+    } catch (err) {
+      setStatus("Lỗi kết nối mạng. Bạn vui lòng kiểm tra lại mạng hoặc gọi 0399 030 659.", true);
+    } finally {
+      setBusy(false);
+    }
+  });
 
   // Tự động điền họ tên & email nếu khách đã đăng nhập Google (Gmail) qua tai-khoan.js
   function syncAccount(info) {

@@ -68,11 +68,15 @@
   <div class="wrap contact-grid">
     <section class="contact-card contact-form-card" aria-labelledby="form-title">
       <div class="contact-card-head">
-        <h2 id="form-title">Gửi yêu cầu tư vấn qua Email</h2>
-        <p>Điền nhanh vài thông tin cơ bản — nội dung sẽ được soạn sẵn để bạn gửi email trực tiếp tới <strong>AuraKeychain.vn@gmail.com</strong>.</p>
+        <h2 id="form-title">Gửi yêu cầu tư vấn</h2>
+        <p>Điền nhanh vài thông tin cơ bản — yêu cầu sẽ được chuyển thẳng tới hộp thư của Aura KeyChain để tụi mình sớm liên hệ lại cho bạn.</p>
       </div>
 
       <form id="consultForm" class="contact-form" novalidate>
+        <div class="contact-hp" aria-hidden="true">
+          <label for="cfSite">Website</label>
+          <input id="cfSite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <div class="contact-row">
           <label class="contact-field" for="cfName">
             <span>Họ và tên <strong aria-hidden="true">*</strong></span>
@@ -115,20 +119,12 @@
         </label>
 
         <div class="contact-submit-group">
-          <button type="submit" class="contact-btn primary">Gửi yêu cầu qua Email</button>
+          <button id="cfSubmit" type="submit" class="contact-btn primary">Gửi yêu cầu tư vấn</button>
         </div>
 
-        <p class="contact-privacy">Thông tin bạn nhập không lưu trên máy chủ, chỉ dùng để soạn sẵn email gửi trực tiếp tới Aura KeyChain. Xem <a href="chinh-sach.html#rieng-tu">Chính sách riêng tư</a>.</p>
+        <p class="contact-privacy">Thông tin bạn nhập chỉ được chuyển tới hộp thư chăm sóc khách hàng của Aura KeyChain để phản hồi yêu cầu tư vấn, không chia sẻ cho bên thứ ba. Xem <a href="chinh-sach.html#rieng-tu">Chính sách riêng tư</a>.</p>
 
         <p id="cfStatus" class="contact-status" role="status" aria-live="polite"></p>
-
-        <div id="cfPreviewWrap" class="contact-preview-wrap" hidden>
-          <div class="contact-preview-head">
-            <span>Nội dung đã soạn sẵn</span>
-            <button id="cfCopy" type="button" class="contact-copy-btn">Sao chép nội dung</button>
-          </div>
-          <textarea id="cfPreview" class="contact-preview" rows="7" readonly aria-label="Nội dung yêu cầu tư vấn đã soạn sẵn"></textarea>
-        </div>
       </form>
     </section>
 

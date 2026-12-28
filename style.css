@@ -357,6 +357,7 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 .contact-card-head p { margin: 0 0 18px; color: var(--muted); font-size: .94rem; }
 
 .contact-form { display: grid; gap: 14px; }
+.contact-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .contact-row { display: grid; gap: 14px; }
 @media (min-width: 580px) { .contact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .contact-field { display: grid; gap: 6px; font-size: .92rem; font-weight: 600; }
@@ -376,19 +377,14 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 .contact-submit-group { display: grid; gap: 10px; margin-top: 4px; }
 .contact-btn { padding: 12px 18px; border-radius: 999px; font-size: .95rem; font-weight: 700; text-align: center; transition: transform .15s, filter .15s; }
 .contact-btn.primary { border: 0; background: var(--pink); color: var(--on-pink); box-shadow: 0 8px 18px rgba(184, 51, 106, .24); }
-.contact-btn.primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.contact-btn.primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.contact-btn:disabled { opacity: .65; cursor: not-allowed; }
 
 .contact-privacy { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.5; }
 .contact-privacy a { color: var(--pink); font-weight: 600; }
 .contact-status { min-height: 1.3em; margin: 0; color: var(--green); font-size: .92rem; font-weight: 600; }
 .contact-status.is-error { color: #b42318; }
 @media (prefers-color-scheme: dark) { .contact-status.is-error { color: #ff9b96; } }
-
-.contact-preview-wrap { display: grid; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
-.contact-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .86rem; font-weight: 700; color: var(--muted); }
-.contact-copy-btn { padding: 5px 12px; border: 1px solid var(--pink); border-radius: 999px; background: var(--soft); color: var(--pink); font-size: .82rem; font-weight: 700; }
-.contact-copy-btn:hover { background: var(--pink); color: var(--on-pink); }
-.contact-preview { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: .86rem; line-height: 1.5; }
 
 .contact-side { display: grid; gap: 20px; }
 .contact-list { display: grid; gap: 16px; margin: 14px 0 0; padding: 0; list-style: none; }
