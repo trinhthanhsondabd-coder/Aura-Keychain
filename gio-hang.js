@@ -152,6 +152,9 @@
     return el("label", { className: "cart-field" }, el("span", { textContent: label }), input);
   }
   const inName = el("input", { type: "text", autocomplete: "name", maxLength: 80, required: true });
+  const inEmail = el("input", { type: "email", autocomplete: "email", maxLength: 120, readOnly: true });
+  const emailField = field("Email tài khoản (Gmail)", inEmail);
+  emailField.hidden = true;
   const inPhone = el("input", { type: "tel", autocomplete: "tel", inputMode: "tel", maxLength: 16, required: true });
   const inAddr = el("textarea", { rows: 2, autocomplete: "street-address", maxLength: 250, required: true });
   const inNote = el("textarea", { rows: 2, maxLength: 250 });
@@ -168,6 +171,7 @@
 
   const form = el("form", { className: "cart-form", noValidate: true },
     field("Họ tên người nhận", inName),
+    emailField,
     field("Số điện thoại", inPhone),
     field("Địa chỉ giao hàng", inAddr),
     field("Ghi chú (không bắt buộc)", inNote),
@@ -261,6 +265,7 @@
       "Thanh toán: " + inPay.selectedOptions[0].textContent,
       "",
       "Người nhận: " + inName.value.trim(),
+      ...(inEmail.value.trim() ? ["Email: " + inEmail.value.trim()] : []),
       "Số điện thoại: " + inPhone.value.trim(),
       "Địa chỉ: " + inAddr.value.trim(),
       "Ghi chú: " + (inNote.value.trim() || "Không có"),
@@ -324,6 +329,21 @@
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
       if (!inside) dlg.close();
     });
+  }
+
+  function dongBoTaiKhoan(info) {
+    if (info && info.email) {
+      inEmail.value = info.email;
+      emailField.hidden = false;
+      if (!inName.value.trim() && info.displayName) inName.value = info.displayName;
+    } else {
+      inEmail.value = "";
+      emailField.hidden = true;
+    }
+  }
+  window.addEventListener("aura-auth-change", (e) => dongBoTaiKhoan(e.detail));
+  if (window.TaiKhoan && typeof window.TaiKhoan.getUser === "function") {
+    dongBoTaiKhoan(window.TaiKhoan.getUser());
   }
 
   nap();
