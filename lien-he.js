@@ -1,12 +1,10 @@
-/* Biểu mẫu tư vấn trên trang Liên hệ (lien-he.html):
-   Kiểm tra đầu vào chặt chẽ, chỉ dùng textContent/.value (không dùng innerHTML).
-   Không gửi dữ liệu về máy chủ: nội dung được soạn sẵn, sao chép vào bộ nhớ tạm
-   để khách chủ động gửi qua Messenger, Zalo hoặc Email cho Aura KeyChain. */
+/* Biểu mẫu tư vấn qua Email trên trang Liên hệ (lien-he.html):
+   Kiểm tra đầu vào chặt chẽ, chỉ dùng textContent/.value (không ghép HTML).
+   Không gửi dữ liệu về máy chủ: nội dung được soạn sẵn để khách chủ động gửi email
+   tới AuraKeychain.vn@gmail.com, kèm sao chép dự phòng vào bộ nhớ tạm. */
 (function () {
   "use strict";
 
-  const MESSENGER_URL = "https://m.me/aurakeychain.25";
-  const ZALO_URL = "https://zalo.me/0399030659";
   const EMAIL_TO = "AuraKeychain.vn@gmail.com";
   const MAX_URL_LEN = 1900;
 
@@ -32,8 +30,6 @@
   const previewWrap = document.getElementById("cfPreviewWrap");
   const previewEl = document.getElementById("cfPreview");
   const btnCopy = document.getElementById("cfCopy");
-  const btnZalo = document.getElementById("cfZalo");
-  const btnEmail = document.getElementById("cfEmailBtn");
 
   function setStatus(msg, isError) {
     statusEl.textContent = msg;
@@ -114,7 +110,7 @@
     }
   }
 
-  async function sendVia(channel) {
+  async function sendEmail() {
     setStatus("", false);
     const res = validate();
     if (res.error) {
@@ -128,61 +124,34 @@
     previewEl.value = text;
     previewWrap.hidden = false;
 
-    if (channel === "messenger") {
-      const target = MESSENGER_URL + "?text=" + encodeURIComponent(text);
-      window.open(target.length <= MAX_URL_LEN ? target : MESSENGER_URL, "_blank", "noopener");
-      setStatus(
-        copied
-          ? "Đã sao chép nội dung và mở Messenger. Nếu ô tin nhắn chưa tự điền, bạn chỉ cần dán (Ctrl+V) rồi bấm Gửi."
-          : "Đã mở Messenger. Bạn có thể sao chép nội dung bên dưới và dán vào khung chat nếu cần.",
-        false
-      );
-    } else if (channel === "zalo") {
-      window.open(ZALO_URL, "_blank", "noopener");
-      setStatus(
-        copied
-          ? "Đã sao chép nội dung và mở Zalo của shop. Bạn chỉ cần dán vào khung chat Zalo rồi bấm Gửi."
-          : "Đã mở Zalo của shop. Hãy bấm \"Sao chép nội dung\" bên dưới rồi dán vào khung chat Zalo.",
-        false
-      );
-    } else if (channel === "email") {
-      const subject = "[Aura KeyChain] " + res.data.topic + " - " + res.data.name;
-      const mailto = "mailto:" + EMAIL_TO +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(text);
-      if (mailto.length <= MAX_URL_LEN) {
-        window.location.href = mailto;
-      } else {
-        window.location.href = "mailto:" + EMAIL_TO + "?subject=" + encodeURIComponent(subject);
-      }
-      setStatus(
-        copied
-          ? "Đã mở ứng dụng Email với nội dung soạn sẵn (đồng thời sao chép dự phòng vào bộ nhớ tạm)."
-          : "Đã mở ứng dụng Email. Nếu nội dung chưa tự điền, bạn có thể sao chép bên dưới.",
-        false
-      );
-    }
+    const subject = "[Aura KeyChain] " + res.data.topic + " - " + res.data.name;
+    const mailto = "mailto:" + EMAIL_TO +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(text);
+
+    window.location.href = mailto.length <= MAX_URL_LEN
+      ? mailto
+      : "mailto:" + EMAIL_TO + "?subject=" + encodeURIComponent(subject);
+
+    setStatus(
+      copied
+        ? "Đã mở ứng dụng Email tới " + EMAIL_TO + " với nội dung soạn sẵn (đồng thời sao chép dự phòng vào bộ nhớ tạm)."
+        : "Đã mở ứng dụng Email tới " + EMAIL_TO + ". Nếu nội dung chưa tự điền, bạn có thể sao chép bên dưới.",
+      false
+    );
   }
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    sendVia("messenger");
+    sendEmail();
   });
-
-  if (btnZalo) {
-    btnZalo.addEventListener("click", () => sendVia("zalo"));
-  }
-
-  if (btnEmail) {
-    btnEmail.addEventListener("click", () => sendVia("email"));
-  }
 
   if (btnCopy) {
     btnCopy.addEventListener("click", async () => {
       if (!previewEl.value) return;
       const ok = await copyText(previewEl.value);
       if (ok) {
-        setStatus("Đã sao chép nội dung tư vấn vào bộ nhớ tạm.", false);
+        setStatus("Đã sao chép nội dung email vào bộ nhớ tạm.", false);
       } else {
         previewEl.focus();
         previewEl.select();

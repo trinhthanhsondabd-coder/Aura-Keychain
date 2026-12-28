@@ -374,12 +374,9 @@ footer { margin-top: 40px; padding: 36px 0 18px; background: var(--foot-bg); col
 }
 
 .contact-submit-group { display: grid; gap: 10px; margin-top: 4px; }
-.contact-submit-alt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.contact-btn { padding: 12px 18px; border-radius: 999px; font-size: .95rem; font-weight: 700; text-align: center; transition: transform .15s, filter .15s, background .15s; }
+.contact-btn { padding: 12px 18px; border-radius: 999px; font-size: .95rem; font-weight: 700; text-align: center; transition: transform .15s, filter .15s; }
 .contact-btn.primary { border: 0; background: var(--pink); color: var(--on-pink); box-shadow: 0 8px 18px rgba(184, 51, 106, .24); }
 .contact-btn.primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
-.contact-btn.secondary { border: 1.5px solid var(--pink); background: transparent; color: var(--pink); }
-.contact-btn.secondary:hover { background: var(--soft); }
 
 .contact-privacy { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.5; }
 .contact-privacy a { color: var(--pink); font-weight: 600; }
