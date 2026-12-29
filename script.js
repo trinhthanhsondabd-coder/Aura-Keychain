@@ -43,7 +43,7 @@
 
     const item = el("li", { className: "card" },
       photo,
-      el("h3", { textContent: p.ten }),
+      el("h3", {}, el("a", { className: "card-link", href: "sp-" + p.slug + ".html", textContent: p.ten })),
       el("p", { className: "price", textContent: price(p) }));
     const stock = stockText(p);
     if (stock) item.append(el("p", { className: "stock", textContent: stock }));
@@ -56,9 +56,8 @@
   }
 
   GROUPS.forEach((g) => {
-    $("#menu").append(el("li", {}, el("a", { href: "#" + g.id, textContent: g.ten })));
-
-    const title = el("h2", { id: g.id + "-ten", textContent: g.ten });
+    const title = el("h2", { id: g.id + "-ten" },
+      el("a", { className: "group-link", href: "danh-muc-" + g.id + ".html", textContent: g.ten }));
     const total = el("span", { className: "total", textContent: g.sanPham.length + " mẫu" });
     const section = el("section", { id: g.id },
       el("div", { className: "group-head" }, title, total),
@@ -93,6 +92,11 @@
     $("#vStock").textContent = stock;
     $("#vStock").hidden = !stock;
     $("#vBuy").hidden = !ganShopee($("#vBuy"), current.ten);
+    const vDetail = $("#vDetail");
+    if (vDetail && current.slug) {
+      vDetail.href = "sp-" + current.slug + ".html";
+      vDetail.hidden = false;
+    }
     if (window.GioHang) GioHang.gan($("#vCart"), current);
     $("#vPrev").hidden = $("#vNext").hidden = !many;
   }
