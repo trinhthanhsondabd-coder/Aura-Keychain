@@ -9,6 +9,26 @@ const TODAY = "2026-12-29";
 const GTM_ID = "GTM-PQPDG8BB";
 const GA_ID = "G-ZBXBHNKF3T";
 
+const SHIPPING_DETAILS = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: 25000, currency: "VND" },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: "VN" },
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+    transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 5, unitCode: "DAY" }
+  }
+};
+
+const RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "VN",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 7,
+  returnMethod: "https://schema.org/ReturnByMail",
+  returnFees: "https://schema.org/FreeReturn"
+};
+
 const ctx = { document: { querySelectorAll: () => [], addEventListener: () => {} }, window: {} };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "products.js"), "utf8").replace("const GROUPS", "var GROUPS"), ctx);
@@ -353,7 +373,9 @@ for (const { group, product: p } of allProducts) {
           priceCurrency: "VND",
           price: p.gia,
           availability: "https://schema.org/InStock",
-          url: shopeeUrl(p)
+          url: shopeeUrl(p),
+          shippingDetails: SHIPPING_DETAILS,
+          hasMerchantReturnPolicy: RETURN_POLICY
         }
       }
     ]
